@@ -1,0 +1,507 @@
+{
+ "labels": {
+  "n:D": [
+   "2",
+   "4",
+   "section*.10"
+  ],
+  "n:Dr": [
+   "3",
+   "6",
+   "section*.20"
+  ],
+  "n:E": [
+   "2",
+   "5",
+   "section*.16"
+  ],
+  "n:G": [
+   "2.1",
+   "4",
+   "section*.12"
+  ],
+  "n:H": [
+   "1.1",
+   "1",
+   "section*.3"
+  ],
+  "n:PLhz": [
+   "3",
+   "5",
+   "section*.19"
+  ],
+  "n:S": [
+   "1.1",
+   "1",
+   "section*.1"
+  ],
+  "n:Scal": [
+   "3",
+   "6",
+   "section*.21"
+  ],
+  "n:W": [
+   "2",
+   "4",
+   "section*.11"
+  ],
+  "n:X": [
+   "6.2",
+   "11",
+   "section*.30"
+  ],
+  "n:bt": [
+   "3",
+   "5",
+   "section*.18"
+  ],
+  "n:d": [
+   "2",
+   "4",
+   "section*.9"
+  ],
+  "n:gamma": [
+   "2",
+   "5",
+   "section*.15"
+  ],
+  "n:jumps": [
+   "1.2",
+   "2",
+   "section*.8"
+  ],
+  "n:mu": [
+   "1.1",
+   "1",
+   "section*.5"
+  ],
+  "n:mv": [
+   "4.1",
+   "6",
+   "section*.22"
+  ],
+  "n:pi": [
+   "6.2",
+   "10",
+   "section*.29"
+  ],
+  "n:psi": [
+   "3",
+   "5",
+   "section*.17"
+  ],
+  "n:pw": [
+   "4.3",
+   "9",
+   "section*.25"
+  ],
+  "n:rj": [
+   "6.1",
+   "10",
+   "section*.27"
+  ],
+  "n:seq": [
+   "4.2",
+   "7",
+   "section*.23"
+  ],
+  "n:species": [
+   "6.2",
+   "10",
+   "section*.28"
+  ],
+  "n:steps": [
+   "1.1",
+   "1",
+   "section*.6"
+  ],
+  "n:strict": [
+   "2.2",
+   "4",
+   "section*.13"
+  ],
+  "n:tau": [
+   "6.1",
+   "10",
+   "section*.26"
+  ],
+  "n:temps": [
+   "1.1",
+   "2",
+   "section*.7"
+  ],
+  "n:u": [
+   "1.1",
+   "1",
+   "section*.4"
+  ],
+  "n:uU": [
+   "4.2",
+   "8",
+   "section*.24"
+  ],
+  "n:xi": [
+   "1.1",
+   "1",
+   "section*.2"
+  ],
+  "sec:cert": [
+   "2",
+   "4",
+   "section.2"
+  ],
+  "sec:insert": [
+   "3",
+   "5",
+   "section.3"
+  ],
+  "sec:intro": [
+   "1",
+   "1",
+   "section.1"
+  ],
+  "sec:obs": [
+   "6",
+   "10",
+   "section.6"
+  ],
+  "sec:order": [
+   "4.3",
+   "9",
+   "subsection.4.3"
+  ],
+  "sec:temps": [
+   "4",
+   "6",
+   "section.4"
+  ]
+ },
+ "pdf": "935f991bae2de9ce1a56eb252f6dd6ce1f30ed68aa5f80472b443e41343fe08e",
+ "review": {
+  "source": "7470b7fed3edd0052d7606ce1fb0bb816b3f7acfc02f610672298b47f3af1df0",
+  "items": {
+   "70:target-row-7@n:temps": {
+    "row": 7,
+    "reason": "one of the prescribed transition temperatures"
+   },
+   "70:target-row-21@n:mv": {
+    "row": 21,
+    "reason": "an atom or its mass, or a branch value"
+   },
+   "70:T_1": {
+    "row": 7,
+    "reason": "one of the prescribed transition temperatures"
+   },
+   "70:T_k": {
+    "row": 7,
+    "reason": "one of the prescribed transition temperatures"
+   },
+   "70:N": {
+    "row": 1,
+    "reason": "number of spins fixed with the sphere"
+   },
+   "70:\\mathbbR^N": {
+    "row": 1,
+    "reason": "number of spins fixed with the sphere"
+   },
+   "70:c_p": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:\\E": {
+    "row": 3,
+    "reason": "expectation over the Gaussian Hamiltonian of this row"
+   },
+   "70:N^{-1}": {
+    "row": 1,
+    "reason": "number of spins fixed with the sphere"
+   },
+   "70:e^{H_N(\\sigma)/u}": {
+    "row": 4,
+    "reason": "derived from the temperature or free energy"
+   },
+   "70:n": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:T_2": {
+    "row": 7,
+    "reason": "one of the prescribed transition temperatures"
+   },
+   "70:i": {
+    "row": 0,
+    "reason": "summation index used only where it appears"
+   },
+   "70:p''": {
+    "row": 4,
+    "reason": "derived from the temperature or free energy"
+   },
+   "70:R_1": {
+    "row": 25,
+    "reason": "overlap or coefficient attached to a species"
+   },
+   "70:R_k": {
+    "row": 25,
+    "reason": "overlap or coefficient attached to a species"
+   },
+   "70:x^P": {
+    "row": 18,
+    "reason": "a power built from the new degree or width"
+   },
+   "70:b^{-2}": {
+    "row": 17,
+    "reason": "a power of the mass or size parameter"
+   },
+   "70:y": {
+    "row": 0,
+    "reason": "variable of integration inside one formula"
+   },
+   "70:u^{-2}": {
+    "row": 4,
+    "reason": "derived from the temperature or free energy"
+   },
+   "70:s": {
+    "row": 0,
+    "reason": "variable of integration or a fixed temperature"
+   },
+   "70:W'": {
+    "row": 11,
+    "reason": "derivative or branch value of the certificate function"
+   },
+   "70:W''": {
+    "row": 11,
+    "reason": "derivative or branch value of the certificate function"
+   },
+   "70:D^{-2}": {
+    "row": 10,
+    "reason": "a power of the function D"
+   },
+   "70:\\xi''": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:\\nu": {
+    "row": 5,
+    "reason": "another law or a point mass of one"
+   },
+   "70:d_\\nu": {
+    "row": 9,
+    "reason": "the function d of a named law"
+   },
+   "70:d^2": {
+    "row": 9,
+    "reason": "the function d of a named law"
+   },
+   "70:a": {
+    "row": 0,
+    "reason": "number used in one algebraic identity only"
+   },
+   "70:b^2": {
+    "row": 17,
+    "reason": "a power of the mass or size parameter"
+   },
+   "70:D^2": {
+    "row": 10,
+    "reason": "a power of the function D"
+   },
+   "70:O": {
+    "row": 0,
+    "reason": "standard order notation for bounded error terms"
+   },
+   "70:\\varepsilon": {
+    "row": 0,
+    "reason": "small positive parameter, named where it is used"
+   },
+   "70:\\delta_z": {
+    "row": 5,
+    "reason": "another law or a point mass of one"
+   },
+   "70:C^2": {
+    "row": 0,
+    "reason": "usual class of twice continuously differentiable functions"
+   },
+   "70:q": {
+    "row": 21,
+    "reason": "an atom or its mass, or a branch value"
+   },
+   "70:C^1": {
+    "row": 0,
+    "reason": "usual class of continuously differentiable functions"
+   },
+   "70:S'": {
+    "row": 19,
+    "reason": "derivative of the function S in this row"
+   },
+   "70:S''": {
+    "row": 19,
+    "reason": "derivative of the function S in this row"
+   },
+   "70:S'''": {
+    "row": 19,
+    "reason": "derivative of the function S in this row"
+   },
+   "70:x^{P-1}": {
+    "row": 18,
+    "reason": "a power built from the new degree or width"
+   },
+   "70:h^{-2}": {
+    "row": 18,
+    "reason": "a power built from the new degree or width"
+   },
+   "70:P^2": {
+    "row": 18,
+    "reason": "a power built from the new degree or width"
+   },
+   "70:q_1": {
+    "row": 21,
+    "reason": "an atom or its mass, or a branch value"
+   },
+   "70:j": {
+    "row": 0,
+    "reason": "summation index used only where it appears"
+   },
+   "70:\\one_{y<q_i}": {
+    "row": 0,
+    "reason": "usual indicator function of the stated set"
+   },
+   "70:\\one_{y<q}": {
+    "row": 0,
+    "reason": "usual indicator function of the stated set"
+   },
+   "70:z_i": {
+    "row": 0,
+    "reason": "point of contact defined in the same statement"
+   },
+   "70:C^3": {
+    "row": 0,
+    "reason": "usual class of three times continuously differentiable functions"
+   },
+   "70:\\delta_0": {
+    "row": 5,
+    "reason": "another law or a point mass of one"
+   },
+   "70:u^2": {
+    "row": 4,
+    "reason": "derived from the temperature or free energy"
+   },
+   "70:\\tau_1": {
+    "row": 22,
+    "reason": "transition temperature of the previous induction step"
+   },
+   "70:\\tau_{k-1}": {
+    "row": 22,
+    "reason": "transition temperature of the previous induction step"
+   },
+   "70:s^2": {
+    "row": 0,
+    "reason": "square of the temperature fixed just before"
+   },
+   "70:\\eta": {
+    "row": 0,
+    "reason": "small positive width, named where it is used"
+   },
+   "70:A^{-1/2}": {
+    "row": 17,
+    "reason": "a power of the mass or size parameter"
+   },
+   "70:r_0": {
+    "row": 16,
+    "reason": "bound on atoms or rescaled old mixture"
+   },
+   "70:\\tau_i": {
+    "row": 22,
+    "reason": "transition temperature of the previous induction step"
+   },
+   "70:q_{j,w}": {
+    "row": 21,
+    "reason": "an atom or its mass, or a branch value"
+   },
+   "70:q_{j,c}": {
+    "row": 21,
+    "reason": "an atom or its mass, or a branch value"
+   },
+   "70:W_c": {
+    "row": 11,
+    "reason": "derivative or branch value of the certificate function"
+   },
+   "70:d_w": {
+    "row": 9,
+    "reason": "the function d of a named law"
+   },
+   "70:d_c": {
+    "row": 9,
+    "reason": "the function d of a named law"
+   },
+   "70:\\hat": {
+    "row": 16,
+    "reason": "bound on atoms or rescaled old mixture"
+   },
+   "70:x^n": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:c^2": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:c": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:R_{12}^n": {
+    "row": 25,
+    "reason": "overlap or coefficient attached to a species"
+   },
+   "70:R_{12}": {
+    "row": 25,
+    "reason": "overlap or coefficient attached to a species"
+   },
+   "70:c_n": {
+    "row": 2,
+    "reason": "coefficient or power of the mixture"
+   },
+   "70:f": {
+    "row": 0,
+    "reason": "auxiliary polynomial defined and used in one proof"
+   },
+   "70:r_i": {
+    "row": 28,
+    "reason": "one of the positive atoms in this row"
+   },
+   "70:f'": {
+    "row": 0,
+    "reason": "derivative of the auxiliary polynomial in one proof"
+   },
+   "70:a_i": {
+    "row": 25,
+    "reason": "overlap or coefficient attached to a species"
+   },
+   "70:\\Gamma": {
+    "row": 0,
+    "reason": "quartic form defined in the display that uses it"
+   },
+   "70:x_j": {
+    "row": 0,
+    "reason": "coordinate of the argument of the covariance"
+   },
+   "70:X_1": {
+    "row": 29,
+    "reason": "a coordinate of the limit of overlaps"
+   },
+   "70:X_k": {
+    "row": 29,
+    "reason": "a coordinate of the limit of overlaps"
+   },
+   "70:X_i": {
+    "row": 29,
+    "reason": "a coordinate of the limit of overlaps"
+   },
+   "70:X_j": {
+    "row": 29,
+    "reason": "a coordinate of the limit of overlaps"
+   }
+  }
+ },
+ "source": "7470b7fed3edd0052d7606ce1fb0bb816b3f7acfc02f610672298b47f3af1df0",
+ "version": "1.0"
+}
