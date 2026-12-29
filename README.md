@@ -1,6 +1,6 @@
 # Phase transitions of spherical spin glasses at prescribed temperatures
 
-Yitzchak Shmalo.
+Yitzchak Shmalo. DOI: [10.5281/zenodo.25734487](https://doi.org/10.5281/zenodo.25734487)
 
 - `paper.pdf` - the paper
 - `paper.tex` - its source (compile with pdflatex, three times)
