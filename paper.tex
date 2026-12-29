@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,booktabs,longtable,array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks
+
+\title{Phase transitions of spherical spin glasses\\at prescribed temperatures}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct spherical mixed $p$-spin glasses whose phase transitions can be placed at will. For any temperatures $T_1>\dots>T_k>0$ there is a single mixture of $k$ even powers which has, at every temperature $u>0$, one step of replica symmetry breaking for each $T_i>u$, and whose free energy has a second derivative that jumps at each $T_i$. At zero temperature the $k$ jumps of the order parameter can be prescribed by a mixture of $k$ powers. This gives spherical models with $k$ steps at zero temperature for every $k$, answering that part of a question of Auffinger and Zeng. With finitely many further powers, the law of the absolute overlap of two replicas converges to the Parisi measure. The proofs add interactions of large degree one at a time.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+We recall the model, state the results and describe the method.
+
+\subsection{The model}
+\leavevmode\phantomsection\label{n:S}Let $S_N$ be the sphere of radius $\sqrt N$ in $\mathbb R^N$ with its uniform probability measure $\lambda_N$. \leavevmode\phantomsection\label{n:xi}A \emph{mixture} is a series $\xi(x)=\sum_{p\ge2}c_px^p$ with $c_p\ge0$, here with radius of convergence larger than one. \leavevmode\phantomsection\label{n:H}Let $H_N$ be the centred Gaussian process on $S_N$ with
+\[
+  \E H_N(\sigma)H_N(\tau)=N\,\xi(R(\sigma,\tau)),\qquad R(\sigma,\tau)=N^{-1}\sigma\cdot\tau .
+\]
+\leavevmode\phantomsection\label{n:u}We parametrise by the temperature $u>0$ and write
+\[
+  p(u)=\lim_{N\to\infty}\frac1N\,\E\log\int_{S_N}e^{H_N(\sigma)/u}\,\lambda_N(d\sigma).
+\]
+There is no external field. The limit is given by the Parisi formula, proved for spherical models by Talagrand \cite{Talagrand06} and Chen \cite{Chen13}, and in the form we use by Crisanti and Sommers \cite{CS}. \leavevmode\phantomsection\label{n:mu}It is a minimum over probability laws $\mu$ on $[0,1]$, and the minimiser, the \emph{Parisi measure}, describes the overlap of two configurations sampled from the Gibbs measure. \leavevmode\phantomsection\label{n:steps}We say that the model has exactly $k$ \emph{steps} of replica symmetry breaking at temperature $u$ if the Parisi measure has exactly $k+1$ atoms and no other support; zero is then one of the atoms. The definition at zero temperature is recalled in Section~\ref{sec:cert}.
+
+\subsection{What was known}
+Pure spherical models have at most one step. Crisanti and Leuzzi \cite{CL} described a phase with two steps in mixtures of two terms. At zero temperature, Chen and Sen \cite{ChenSen} treated the pure models, Auffinger and Zeng \cite{AZeng} proved that two steps occur, Zhou \cite{Zhou} obtained three, and Auffinger and Zhou \cite{AZhou} classified the phases of mixtures of two terms. In the other direction, Jagannath and Tobasco \cite{JT} bounded the number of atoms of the Parisi measure by the sign changes of $(\xi''^{-1/2})''$, and Zhou \cite[Theorem 1]{Zhou} showed that a mixture of $n$ terms has at most $n$ steps at zero temperature when its steps are finite in number.
+
+For many steps at positive temperature the following is known. Talagrand \cite{Talagrand00} built spherical models in which the overlap concentrates on arbitrarily many well separated intervals, new ones appearing as the temperature decreases; the result does not show that the Parisi measure has a single atom in each. Auffinger and Zhou \cite{AZhou} showed that certain mixtures of two terms have at least $k$ steps at all low enough temperatures, for every $k$, without determining the number. For Ising spins, Aronow and Lopatto \cite{AL} constructed mixtures with exactly $k$ steps for every $k$ at positive temperature, using interactions of large degree. Bates and Sohn \cite{BS}, who established the Crisanti--Sommers formula for spherical models with several species, note there that determining the level of symmetry breaking is difficult already for one species, especially at positive temperature. At a single temperature the number of steps can now be chosen: for every $k$ and all positive weights there is a spherical mixture of $k$ even powers whose Parisi measure at $u=1$ has exactly $k+1$ atoms with these weights \cite[Theorem 2.1]{S}, and with $k$ species four-spin interactions suffice \cite[Theorem 2.2]{S}.
+
+Auffinger and Zeng \cite[Question 1]{AZeng} asked whether there are spherical mixed $p$-spin models with $k$ steps for every $k\ge3$, at zero or at positive temperature. The models of \cite{S} answer this at positive temperature. That work does not treat zero temperature, the change of the number of steps with the temperature, or the overlaps under the Gibbs measure.
+
+\subsection{Results}
+
+The first theorem places the transitions, the second treats zero temperature, and the third shows that the overlaps follow the minimiser.
+
+\begin{theorem}[prescribed transitions]\label{thm:temps}
+\leavevmode\phantomsection\label{n:temps}Let $T_1>T_2>\dots>T_k>0$. There is a mixture of $k$ distinct even powers, each at least four, such that for every $u>0$ the model has exactly
+\[
+   \#\{i:T_i>u\}
+\]
+steps, and it has $k$ steps at zero temperature. The function $p$ is continuously differentiable on $(0,\infty)$, smooth away from $T_1,\dots,T_k$, and $p''(T_i+)-p''(T_i-)>0$ for every $i$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (0,0) -- (8.6,0) node[right] {$u$};
+\draw[->] (0,0) -- (0,3.7) node[above] {steps};
+\foreach \y in {1,2,3} \draw (0.07,\y) -- (-0.07,\y) node[left] {\small $\y$};
+\node[left] at (-0.07,0) {\small $0$};
+\draw[thick] (0,3) -- (2,3);
+\draw[thick] (2,2) -- (4,2);
+\draw[thick] (4,1) -- (6,1);
+\draw[thick] (6,0) -- (8.3,0);
+\foreach \x/\a/\b in {2/3/2, 4/2/1, 6/1/0} {
+  \draw[dotted] (\x,0) -- (\x,\a);
+  \draw[fill=white] (\x,\a) circle (2pt);
+  \fill (\x,\b) circle (2pt);
+}
+\node[below] at (2,0) {\small $T_3$};
+\node[below] at (4,0) {\small $T_2$};
+\node[below] at (6,0) {\small $T_1$};
+\end{tikzpicture}
+\caption{The number of steps in Theorem~\ref{thm:temps} as a function of the temperature, for $k=3$.}
+\label{fig:steps}
+\end{figure}
+Figure~\ref{fig:steps} shows the number of steps as a function of the temperature. At $u=T_i$ the model has $i-1$ steps; a further atom is about to appear, with mass zero at $T_i$ and positive mass below it.
+
+\begin{theorem}[prescribed jumps at zero temperature]\label{thm:zero}
+\leavevmode\phantomsection\label{n:jumps}Let $k\ge1$ and let $\gamma_1,\dots,\gamma_k>0$. There is a mixture of $k$ distinct even powers, each at least four, whose zero temperature order parameter has exactly $k$ jumps, of sizes $\gamma_1,\dots,\gamma_k$ in this order, the first at zero.
+\end{theorem}
+
+Zhou \cite{Zhou} gave mixtures with two and three steps at zero temperature, after the examples with two of \cite{AZeng}. Theorems~\ref{thm:temps} and~\ref{thm:zero} give every number $k$, which settles the zero temperature part of \cite[Question 1]{AZeng}. Since a mixture of fewer than $k$ terms cannot have $k$ steps at zero temperature \cite[Theorem 1]{Zhou}, the number of terms in the two theorems cannot be reduced there.
+
+The conclusions above concern the variational problem. They describe the actual overlaps as soon as a few further interactions are present.
+
+\begin{theorem}[overlaps]\label{thm:overlaps}
+In Theorem~\ref{thm:temps}, and in \cite[Theorem 2.1]{S}, one can take a mixture of $2k+1$ even powers, or an analytic even mixture with every even coefficient positive, such that the law of $|R(\sigma^1,\sigma^2)|$ for two replicas, averaged over the disorder, converges to the Parisi measure. In Theorem~\ref{thm:temps} this holds for one mixture at every $u>0$, with the same numbers of steps. In the model of \cite[Theorem 2.2]{S}, after adding to each species the pure interactions of degrees $6,8,\dots,4k+4$ with small variances and adjusting the diagonal four-spin variances, the averaged joint law of the species overlaps $(R_1,\dots,R_k)$ converges to $\frac12(\pi+\check\pi)$, where $\pi$ is the minimising joint law and $\check\pi$ is its image under $x\mapsto-x$.
+\end{theorem}
+
+\subsection{Method}
+In words, an interaction of large degree $P$ is felt only at overlaps within a distance of order $1/P$ of one. There it can hold one further atom, of any chosen mass, while the atoms already present move only slightly. Steps can therefore be added one at a time. The variational problem has a certificate: a law $\mu$ is the minimiser if an explicit function $W$, determined by $\mu$ and $\xi$, is nonnegative and vanishes on the support of $\mu$. Starting from a certificate with $k-1$ steps we add one term $AL\,x^P$ with $P$ large and $L=\log P$, and look for a new atom at distance of order $1/(PL)$ from one. The two equations for the new atom converge to $b^{-2}=A$ and $(bt)^{-1}=A$, where $b$ is the mass left to the old atoms and $t$ fixes the position of the new one; they separate from the old equations, and the implicit function theorem applies. The limit is uniform down to zero temperature, which gives a new transition near $u=\sqrt A$. For Ising spins, Aronow and Lopatto \cite{AL} showed that adding a large even power to a mixture with $r$ steps, taken from a broad class, produces a unique transition from $r$ to $r+1$ steps as the coefficient of that power passes near a critical value. Talagrand \cite{Talagrand00} also used large degrees. The insertion of a term at a fixed temperature, with prescribed weights, is carried out in \cite{S}; here it is made uniform in the temperature, down to zero.
+
+Section~\ref{sec:cert} recalls the formulas and the certificate. Section~\ref{sec:insert} studies the insertion of one term, Sections~\ref{sec:temps}, \ref{sec:zero} and~\ref{sec:obs} prove Theorems~\ref{thm:temps}, \ref{thm:zero} and~\ref{thm:overlaps}. Open problems are collected in Section~\ref{sec:open}, and a table of notation is at the end.
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Result & What is prescribed & Proved in & Built on\\
+\midrule
+Theorem~\ref{thm:temps} & transition temperatures & Section~\ref{sec:temps} & Section~\ref{sec:insert}\\
+Theorem~\ref{thm:zero} & jumps at zero temperature & Section~\ref{sec:zero} & \cite{S}, Section~\ref{sec:insert}\\
+Theorem~\ref{thm:overlaps} & law of the overlaps & Section~\ref{sec:obs} & the above and \cite{S}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The variational formula and its certificate}\label{sec:cert}
+
+\leavevmode\phantomsection\label{n:d}For a probability $\mu$ on $[0,1]$ with distribution function $F$, supported below one, put $d(x)=\int_x^1F(y)\,dy$. \leavevmode\phantomsection\label{n:D}At temperature $u>0$ let $D=d/u$. The Crisanti--Sommers formula is
+\begin{equation}\label{eq:CS}
+ 2p(u)=\inf_\mu\Big\{\int_0^1\Big(\frac1{d(x)}-\frac1{1-x}\Big)dx+u^{-2}\Big(\xi(1)-\int\xi\,d\mu\Big)\Big\}.
+\end{equation}
+It is the case of one species of \cite[(2.3), Corollary 2.3]{BS}. Note that
+\begin{equation}\label{eq:hinge}
+ d(x)=1-x-\int(s-x)_+\,\mu(ds).
+\end{equation}
+\leavevmode\phantomsection\label{n:W}For $0\le x<1$ set
+\[
+ H_D(x)=\int_0^x\frac{x-y}{D(y)^2}\,dy,\qquad W(x)=H_D(x)-\xi(x).
+\]
+Then $W(0)=W'(0)=0$ and $W''=D^{-2}-\xi''$.
+
+\begin{lemma}\label{lem:cert}
+\leavevmode\phantomsection\label{n:G}Let $G(\mu)$ be the expression in braces in \eqref{eq:CS}. For two laws $\mu,\nu$ supported below one, and with $W$ formed from $\mu$,
+\begin{equation}\label{eq:identity}
+ G(\nu)-G(\mu)=u^{-2}\int W\,d(\nu-\mu)+\int_0^1\frac{(d_\nu-d)^2}{d^2d_\nu}\,dx .
+\end{equation}
+Consequently, if $W\ge0$ on $[0,1)$ and $W=0$ on the support of $\mu$, then $\mu$ is the unique minimiser.
+\end{lemma}
+\begin{proof}
+Use $1/a-1/b=-(a-b)/b^2+(a-b)^2/(ab^2)$ with $a=d_\nu$ and $b=d$. By \eqref{eq:hinge}, $d_\nu-d=-\int(s-x)_+\,(\nu-\mu)(ds)$, and exchanging the integrals, which is allowed since the difference vanishes above both supports, gives $-\int_0^1(d_\nu-d)/d^2\,dx=u^{-2}\int H_D\,d(\nu-\mu)$. This proves \eqref{eq:identity}. Under the two conditions both terms on the right are nonnegative, and equality forces $d_\nu=d$, hence $\nu=\mu$.
+\end{proof}
+
+\begin{definition}\label{def:strict}
+\leavevmode\phantomsection\label{n:strict}We call $\mu$ together with $W$ a \emph{certificate} if $W\ge0$ vanishes on the support of $\mu$, and a \emph{strict certificate} if in addition $W$ has no other zeros and $W''>0$ at every zero, including zero itself. The points where $W=0$ are called \emph{contacts}.
+\end{definition}
+
+\paragraph{Zero temperature.}\leavevmode\phantomsection\label{n:gamma}By Chen and Sen \cite{ChenSen} (see also \cite[\S1]{Zhou}), the ground state energy, which is the limit of $N^{-1}\E\max_{S_N}H_N$, is the minimum of $\frac12\int_0^1(\xi''D+1/D)\,dx$ over $D(x)=\delta+\int_x^1\gamma(y)\,dy$, where $\delta>0$ and $\gamma\ge0$ is nondecreasing, right continuous and integrable. The \emph{order parameter} is $\gamma$; the model has $k$ steps at zero temperature if the measure $d\gamma$ on $[0,1)$, including the mass $\gamma(0)$ at the origin, has exactly $k$ points of support. Define $W$ by the same formula, now up to $x=1$.
+
+\begin{lemma}\label{lem:zero}
+If $W\ge0$ on $[0,1]$, $W(1)=W'(1)=0$ and $W=0$ on the support of $d\gamma$, then $D$ is the unique minimiser.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{n:E}Let $E=\delta_E+\int_x^1\gamma_E$ be a competitor. As before,
+\[
+ \int_0^1\Big(\xi''E+\frac1E\Big)-\int_0^1\Big(\xi''D+\frac1D\Big)=-\int_0^1W''(E-D)+\int_0^1\frac{(E-D)^2}{D^2E}.
+\]
+Integrate the first term by parts twice. Here $E$ is bounded, $W'$ vanishes at both ends, $W(x)=O((1-x)^2)$ near one, and $(1-x)\gamma_E(x)\le\int_x^1\gamma_E\to0$. Integrating on $[0,1-\varepsilon]$ and letting $\varepsilon\to0$ gives
+\[
+ -\int_0^1W''(E-D)=\int_{[0,1)}W\,d\gamma_E-\int_{[0,1)}W\,d\gamma ,
+\]
+which is nonnegative. The remainder vanishes only if $E=D$.
+\end{proof}
+
+\section{Inserting one term of large degree}\label{sec:insert}
+
+This section extends \cite[Lemmas 4.1 and 4.2]{S} from one temperature to a range of temperatures including zero.
+
+\leavevmode\phantomsection\label{n:psi}Fix a polynomial $\psi$ with even powers at least four and a law $\mu_0$ with finitely many atoms, one of them at zero and the largest below a number $r<1$; let $d_0$ be its function $d$. We let the coefficients of $\psi$, the positive atoms of $\mu_0$ and its masses vary in a compact neighbourhood with the same properties. \leavevmode\phantomsection\label{n:bt}Further parameters $b,t,A$ range over compact subsets of $(0,\infty)$, and $u$ over a bounded subset of $[0,\infty)$. \leavevmode\phantomsection\label{n:PLhz}For a large even integer $P$ let $L=\log P$,
+\[
+ h=\frac t{PL},\qquad z=1-uh,\qquad \xi(x)=\psi(x)+AL\,x^P,
+\]
+and define
+\begin{equation}\label{eq:D}
+ D(x)=b\,d_0(x)+(1-ub)h\quad(x\le z),\qquad D(x)=\frac{1-x}u\quad(x>z,\ u>0).
+\end{equation}
+On $[r,z]$ one has $D(x)=h+b(z-x)$, so $D$ is continuous and $D(z)=h$. If $u>0$ and $ub\le1$, then $D=d/u$ where $d$ belongs to the law $ub\,\mu_0+(1-ub)\delta_z$. At $u=0$ we have $z=1$ and $D=b\,d_0+h$. We use \eqref{eq:D} also when $ub>1$, without claiming that it comes from a probability.
+
+On compact subsets of $[0,1)$, as $P\to\infty$ the function $W$ converges in $C^2$ to $b^{-2}H_{d_0}-\psi$, and the values $W(q)$, $W'(q)$ at the atoms $q$ of $\mu_0$ converge in $C^1$ in all parameters: between consecutive atoms $D$ is affine and bounded below there, and the powers $x^P$ and their derivatives decay geometrically.
+
+\begin{lemma}\label{lem:top}
+As $P\to\infty$,
+\begin{equation}\label{eq:top}
+ \frac{W(z)}L\to b^{-2}-A,\qquad\frac{W'(z)}{PL}\to(bt)^{-1}-A,
+\end{equation}
+together with their first derivatives in all parameters, uniformly down to $u=0$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{n:Dr}Put $D_r=h+b(z-r)$. The contributions of $[r,z]$ to $H_D(z)$ and to $H_D'(z)$ are
+\[
+ b^{-2}\Big[\log\frac{D_r}h+\frac h{D_r}-1\Big]\quad\text{and}\quad b^{-1}\Big(\frac1h-\frac1{D_r}\Big).
+\]
+The contributions of $[0,r]$, and those of $\psi$, are bounded with bounded derivatives. Here $\log(1/h)=L+\log L-\log t$. Moreover $z^P=(1-ut/(PL))^P\to1$ and $z^{P-1}\to1$, with derivatives in $u$ and $t$ of size $O(1/L)$. Dividing by $L$ and by $PL$ gives \eqref{eq:top}.
+\end{proof}
+
+\begin{lemma}[tail test]\label{lem:tail}
+There is $B\in(r,1)$, as close to one as we wish, such that for all large $P$ the following holds whenever $W(z)=W'(z)=0$ and $W(B)>0$: we have $W''(z)>0$ and $W>0$ on $[B,1)\setminus\{z\}$; if $u=0$, then $W>0$ on $[B,1)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{n:Scal}Let $S=H_D-\psi$. On $[B,z]$, with left derivatives at $z$, and with error terms uniform in $P$ and $B$,
+\[
+ S'=\frac1{bD}+O(1),\qquad S''=D^{-2}+O(1),\qquad S'''=2bD^{-3}+O(1).
+\]
+On $[B,z]$ the function $D$ is at most $h+b(1-B)$, which is small. Hence $S',S''>0$ and $S'''S'-(S'')^2=D^{-4}(1+O(D))>0$, so $xS''/S'$ is strictly increasing. Since the logarithmic derivative of $S'(x)/x^{P-1}$ is $(xS''/S'-(P-1))/x$, the ratio $S'/x^{P-1}$ decreases and then increases, either part possibly empty. Now $W'=x^{P-1}(S'/x^{P-1}-ALP)$. For $P$ large, $W'(B)>0$. At $z$ we have $W'(z)=0$ and
+\[
+ W''(z)\ge h^{-2}-ALP^2-O(1)=P^2L\,\Big(\frac L{t^2}-A\Big)-O(1)>0,
+\]
+so $W'<0$ just to the left of $z$. Therefore $W'$ changes sign exactly once in $[B,z)$, from positive to negative, and the minimum of $W$ over $[B,z]$ is taken at an end. Thus $W>0$ on $[B,z)$. If $u>0$, then on $[z,1)$ we have $D\le h$ and $W''\ge h^{-2}-ALP^2-O(1)>0$, so $W$ is convex there and positive to the right of $z$.
+\end{proof}
+
+\begin{remark}\label{rem:ift}
+A nondegenerate zero of a finite system of equations persists under perturbations which are small in $C^1$, and depends in $C^1$ on further parameters if the perturbations do; on a compact family of zeros the neighbourhoods can be chosen uniformly. This is the implicit function theorem. We use it for equations which extend smoothly across the endpoints of the parameter ranges.
+\end{remark}
+
+\section{Prescribed transition temperatures}\label{sec:temps}
+
+\subsection{Branches}
+\leavevmode\phantomsection\label{n:mv}Consider a law with atoms $0=q_0<q_1<\dots<q_j<1$, and let $m_i=F(q_{i-1})$ be the mass below $q_i$ and $v_i$ the mass at $q_i$. The $j$-step equations are $W(q_i)=W'(q_i)=0$, $1\le i\le j$, in the unknowns $q_i,m_i$. They are smooth, and make sense also when $m_j\ge1$, by splitting the integrals at the atoms. A solution is \emph{regular} if their Jacobian is invertible.
+
+\begin{lemma}\label{lem:regular}
+A certificate with $W''>0$ at all atoms is regular, even if the top mass $v_j$ is zero, provided $v_1,\dots,v_{j-1}$ are positive.
+\end{lemma}
+\begin{proof}
+The idea is that a vector in the kernel would leave the energy in \eqref{eq:CS} stationary to second order, which the strict convexity in $d$ does not allow. Take a tangent vector in the kernel of the Jacobian and denote by a dot the derivative along it. By \eqref{eq:hinge},
+\[
+ u\dot D(y)=-\sum_{i\ge1}\big\{\dot v_i(q_i-y)_++v_i\dot q_i\,\one_{y<q_i}\big\},\qquad \dot W(x)=-2\int_0^x(x-y)\frac{\dot D(y)}{D(y)^3}\,dy ,
+\]
+where $\one_{y<q}$ is $1$ if $y<q$ and $0$ otherwise.
+The equations give $\dot W(q_i)=0$ and $\dot W'(q_i)=-W''(q_i)\dot q_i$. Hence
+\[
+ 2u\int\frac{\dot D^2}{D^3}=\sum_i\big[\dot v_i\dot W(q_i)+v_i\dot q_i\dot W'(q_i)\big]=-\sum_iv_iW''(q_i)\,\dot q_i^2\le0 .
+\]
+So $\dot D=0$ almost everywhere. Then $\dot W'=0$, so every $\dot q_i=0$, including $\dot q_j$ when $v_j=0$. Finally $\sum_i\dot v_i(q_i-y)_+=0$ for all $y$ forces $\dot v_i=0$ for $i\ge1$, hence $\dot m_i=0$.
+\end{proof}
+
+\begin{definition}\label{def:seq}
+\leavevmode\phantomsection\label{n:seq}A polynomial mixture has \emph{regular transitions} at $T_1>\dots>T_j>0$ if the following hold.
+\begin{enumerate}
+\item For every $u>0$ different from all $T_i$ there is a strict certificate with $\#\{i:T_i>u\}$ steps, and on each interval between transitions its atoms and masses depend smoothly on $u$, up to the positive ends of the interval.
+\item At $u=T_i$ the branch of the warmer side, with $i-1$ steps, has exactly one further contact $z_i$, above its atoms, with $W''(z_i)>0$. The other zeros of $W$ are its atoms and zero, where $W''>0$, and its masses are positive. It agrees there with the branch of the colder side with $i$ steps, at $m_i=1$.
+\item At $T_i$ the value of the warmer $W$ at its local minimum near $z_i$, and the mass $m_i$ of the colder branch, have positive derivatives in $u$.
+\end{enumerate}
+\end{definition}
+
+So on cooling through $T_i$ the minimum of $W$ near $z_i$ reaches zero and an atom appears there with mass $1-m_i$.
+
+\begin{lemma}\label{lem:persist}
+Suppose $\psi$ has regular transitions, let $0<\underline u<U$ be different from them, and let $B<1$ be above all contacts for $u\in[\underline u,U]$. For mixtures close to $\psi$ in $C^3[0,B]$, the properties of Definition~\ref{def:seq} persist for $u\in[\underline u,U]$ with $W$ restricted to $[0,B]$. If a family of mixtures tends to $\psi$ in $C^3[0,B]$ together with its derivatives in parameters, then the branches and the transition temperatures converge in $C^1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:regular} and Remark~\ref{rem:ift} every branch continues, and the continuations agree where they overlap. Away from the transitions, the contacts are exact zeros with vanishing slope and positive curvature, and $W$ is bounded below elsewhere on $[0,B]$, so the certificate stays strict. Near a transition continue the warmer branch and its further local minimum. By the third property the value at this minimum has a unique nearby zero in $u$. Adjoining the minimum there as an atom of mass zero solves the equations of the colder branch, which therefore coincides with its own continuation by regularity. The derivative of $m_i$ keeps its sign, so the colder branch is a probability on the cold side, and on the warm side the further minimum is nonnegative. Finitely many such charts cover $[\underline u,U]$.
+\end{proof}
+
+\subsection{The induction}
+\begin{proof}[Proof of the statements on steps in Theorem~\ref{thm:temps}]
+We prove by induction on $k$ that there is a mixture of $k$ even powers with regular transitions at $T_1,\dots,T_k$, with $k$ steps at zero temperature, and such that the map from its $k$ coefficients to the transition temperatures has an invertible derivative. For $k=0$ take $\xi=0$: then $\mu=\delta_0$ and $W=u^2(-x-\log(1-x))$.
+
+Suppose this is known for $k-1$, with a mixture $\psi$ and transitions $\tau_1>\dots>\tau_{k-1}$, and let $0<s<\tau_{k-1}$, with $s>0$ arbitrary if $k=1$. We add $AL\,x^P$ with $A$ near $s^2$.
+
+\emph{The cold side.} Fix a small $\eta>0$ and consider $0\le u\le s+\eta$. In Section~\ref{sec:insert} let $\mu_0$ have $k-1$ positive atoms, and take as unknowns its atoms and cumulative masses together with $b$ and $t$. In the limit the old equations are those of $\psi$ at temperature $1/b$, since $D=b\,d_0$, and \eqref{eq:top} reads $b^{-2}=A=(bt)^{-1}$, so that
+\[
+  b=A^{-1/2},\qquad t=b .
+\]
+The limiting Jacobian is block triangular, with invertible diagonal blocks by Lemma~\ref{lem:regular} and \eqref{eq:top}. Hence for large $P$ there are solutions, close to the limit in $C^1$ uniformly in $u$, $A$ and the old coefficients. Positivity on $[0,B]$ follows by compact convergence to the strict certificate of $\psi$ near temperature $s$, and $B$ is chosen large enough for Lemma~\ref{lem:tail}. The law $ub\,\mu_0+(1-ub)\delta_z$ is a probability exactly when $ub\le1$. Since $ub$ has derivative close to $A^{-1/2}>0$, there is a unique $T$ with $Tb(T)=1$, and $T\to\sqrt A$ in $C^1$. For $u<T$ we obtain a strict certificate with $k$ steps; at $u=T$ the point $z$ is a contact of mass zero; at $u=0$ we have $z=1$, $D=b\,d_0+h$, and $d\gamma$ has $k$ points of support, so Lemma~\ref{lem:zero} gives $k$ steps.
+
+\emph{The warm side.} \leavevmode\phantomsection\label{n:uU}Let $\underline u=s-\eta>0$ and let $U$ be above all old transitions and above $s+\eta$. Since $L\,x^P$ and any fixed number of its derivatives tend to zero on $[0,B]$, Lemma~\ref{lem:persist} continues the certificates of $\psi$ on $[\underline u,U]$, for the mixture $\psi+AL\,x^P$, on $[0,B]$. At $u=T$ the cold solution has top mass zero and solves the equations of the continued old branch, so the two agree. In particular the warm $W$ is nonnegative on $[B,1)$ at $u=T$, with the single zero $z$ there. To control the tail for $u>T$, let $r_0<B$ be above all atoms of the continued branches, so that $D=(1-y)/u$ for $y>r_0$. For $x\ge B$,
+\[
+ \partial_uW(x)=\partial_u\int_0^{r_0}\frac{x-y}{D(y)^2}\,dy+2u\int_{r_0}^x\frac{x-y}{(1-y)^2}\,dy .
+\]
+The first term is bounded, uniformly in $P$, and the second tends to infinity as $x\to1$. So we may choose $B$, before $P$, such that $\partial_uW>0$ on $[B,1)$. The branches agree at the old transitions, hence $W>0$ on $[B,1)$ for every $u\in(T,U]$. The same derivative, with $W'(z)=0$, shows that the minimum of $W$ near $z$ crosses zero with positive derivative at $T$, while $\partial_u(ub)>0$ is the statement on $m_k$. Finally, for $u\ge U$ the certificate has $\mu=\delta_0$ and $W_u(x)=u^2(-x-\log(1-x))-\xi(x)$. This increases with $u$ for each $x>0$ and is positive at $u=U$, while $W_u''(0)=u^2>0$; so it stays strict.
+
+\emph{Calibration.} By Lemma~\ref{lem:persist} the first $k-1$ transition temperatures of $\psi+AL\,x^P$ converge in $C^1$, as functions of the old coefficients and of $A$, to those of $\psi$, and the last one tends to $\sqrt A$. The limit map $(\text{old coefficients},A)\mapsto(\tau_1,\dots,\tau_{k-1},\sqrt A)$ has an invertible derivative. Choose $\psi$ with $\tau_i=T_i$ and $s=T_k$. Remark~\ref{rem:ift} then gives, for large $P$, coefficients for which the transitions are exactly $T_1,\dots,T_k$.
+\end{proof}
+
+\subsection{The order of the transitions}\label{sec:order}
+\begin{proof}[Proof of the statements on $p$ in Theorem~\ref{thm:temps}]
+Between transitions the branches are smooth in $u$, and so is $p$. Fix $T=T_i$. Extend the warm law smoothly below $T$ by its equations; its masses stay positive. \leavevmode\phantomsection\label{n:pw}Let $p_w$ and $p_c$ be half the value of the braces in \eqref{eq:CS} at the warm law and at the cold law, so that $p=p_c$ for $u<T$ near $T$. Both are smooth up to $T$. Let $q_j$ and $v_j$ be the atoms and masses of the warm law at $T$, and $q_{j,w}(u)$, $q_{j,c}(u)$ their positions on the two branches. Lemma~\ref{lem:cert}, applied to the cold law $\mu_c$ and the competitor $\mu_w$, gives
+\[
+ 2(p_w-p_c)=u^{-2}\sum_jv_{j,w}(u)\,W_c(q_{j,w}(u))+\int_0^1\frac{(d_w-d_c)^2}{d_c^2\,d_w}\,dy .
+\]
+Here $W_c$ and $W_c'$ vanish at $q_{j,c}(u)$. Divide by $(u-T)^2$ and let $u\uparrow T$. The two tails agree above a point below one, and the difference quotient is uniformly bounded. Writing a dot for the derivative in $u$ at $T$, we get $p_w'(T)=p_c'(T)$ and
+\[
+ p''(T+)-p''(T-)=\frac1{2T^2}\sum_jv_j\,W_T''(q_j)\,(\dot q_{j,w}-\dot q_{j,c})^2+\int_0^1\frac{(\dot d_w-\dot d_c)^2}{d_T^3}\,dy ,
+\]
+where $d_T$ and $W_T$ are the common functions at $T$. Between the largest atom of the warm law and $z_i$, the difference $d_w-d_c$ equals $(1-m_i)(z-y)$ to leading order, and $1-m_i$ has nonzero derivative at $T$. So the integral is positive.
+\end{proof}
+
+\section{Zero temperature}\label{sec:zero}
+
+The proof of \cite[Theorem 2.1]{S} shows more than its statement: for all $k\ge1$ and all positive masses the mixture and the law $\mu$ can be chosen so that, at $u=1$, the certificate is strict and the $2k$ equations $W(q_i)=W'(q_i)=0$ at the positive atoms $q_1<\dots<q_k$ have an invertible Jacobian in the positions and the $k$ coefficients. For $k=0$ the same holds with $\xi=0$, $\mu=\delta_0$ and $W(x)=-x-\log(1-x)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero}]
+Let $b=\gamma_1+\dots+\gamma_k$. Take the mixture $\hat\psi$ of $k-1$ terms and the law $\mu_0$ with masses $\gamma_i/b$ just described, put $\psi=b^{-2}\hat\psi$, and apply Section~\ref{sec:insert} with $u=0$ and $z=1$. Now $D=b\,d_0+h$, so $\gamma=-D'$ jumps by $\gamma_1,\dots,\gamma_k$ at the atoms of $\mu_0$, and $h=t/(PL)$ is the constant $\delta$. The unknowns are the positive atoms of $\mu_0$, the coefficients of $\psi$, and $(A,t)$. The equations are $W(q)=W'(q)=0$ at the positive atoms of $\mu_0$, together with $W(1)/L=0$ and $W'(1)/(PL)=0$.
+
+In the limit $P\to\infty$ the old equations are $b^{-2}$ times those of $(\hat\psi,\mu_0)$, hence are solved and nondegenerate, and by Lemma~\ref{lem:top} the new ones are $b^{-2}=A=(bt)^{-1}$, solved by $A=b^{-2}$, $t=b$. The derivative of $(b^{-2}-A,\,(bt)^{-1}-A)$ in $(A,t)$ is invertible, the old equations do not involve $A,t$ in the limit, and the new ones do not involve the old unknowns. By Remark~\ref{rem:ift} there is a solution for every large even $P$, with positive coefficients.
+
+On $[0,B]$ the function $W$ converges in $C^2$ to $b^{-2}$ times the strict certificate of $(\hat\psi,\mu_0)$. It vanishes to second order at the old atoms, has positive curvature there, and is bounded below away from them, so it is nonnegative on $[0,B]$. In particular $W(B)>0$, Lemma~\ref{lem:tail} gives $W>0$ on $[B,1)$, and Lemma~\ref{lem:zero} applies.
+\end{proof}
+
+\section{The overlap distribution}\label{sec:obs}
+
+\subsection{Matching moments}
+Suppose the coefficient of $x^n$ in $\xi$ is $c^2>0$. The expected free energy is convex in $c$, and Gaussian integration by parts gives for its derivative $u^{-2}c\,(1-\E\langle R_{12}^n\rangle)$, where $R_{12}$ is the overlap of two replicas and $\langle\cdot\rangle$ is the Gibbs average. The limit is convex in $c$, and it is bounded above by half the braces in \eqref{eq:CS} with the minimiser at the given $c$ frozen, a smooth function of $c$ which touches it there. So the limit is differentiable, with derivative $u^{-2}c\,(1-\int x^n\,d\mu)$, and by convexity the derivatives at finite $N$ converge to it. Hence
+\begin{equation}\label{eq:moment}
+ \E\langle R_{12}^{\,n}\rangle\to\int x^n\,d\mu\qquad\text{whenever }c_n>0 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:overlaps} for one species]
+\emph{All even powers.} \leavevmode\phantomsection\label{n:tau}Let $\tau(x)=\sum_{n\ge1}4^{-n}x^{2n}$ and replace $\xi$ by $\xi+\varepsilon\tau$. In \cite[Theorem 2.1]{S}, by the invertibility of the Jacobian we may readjust the positions and the $k$ coefficients at fixed masses; strictness persists, and $W\ge-x-\log(1-x)-\xi-\varepsilon\tau$ is positive near one.
+
+For Theorem~\ref{thm:temps}, fix the degree $P$ of the last insertion. For $u\in[0,s+\eta]$ the cold solutions are nondegenerate uniformly in $u$, so they persist for small $\varepsilon$. On $[0,z]$, where $D\ge h>0$, strict curvature at the contacts and positivity elsewhere persist, and on $[z,1)$ the bound $D\le h$ keeps $W''>0$. For larger $u$ apply Lemma~\ref{lem:persist} on $[0,B]$; the formula for $\partial_uW$ on the tail does not involve the mixture, and the bound for $u\ge U$ holds as before. The transition temperatures move slightly, and the $k$ coefficients can be adjusted to restore them. The statements of Section~\ref{sec:order} hold for the same reasons.
+
+Now every even power has a positive coefficient, so by \eqref{eq:moment} every even moment of a subsequential limit of the law of $|R_{12}|$ agrees with that of $\mu$. A law on $[0,1]$ is determined by its even moments.
+
+\emph{Finitely many powers.} Instead of $\tau$ add $k+1$ further even powers, at least four, with small coefficients, and readjust as above; there are now $2k+1$ active powers. \leavevmode\phantomsection\label{n:rj}Let $r_1,\dots,r_j$ be the positive atoms of $\mu$, $j\le k$. There is a nonzero combination $f$ of $2j+1$ of the active monomials with $f(r_i)=f'(r_i)=0$. A polynomial with $n$ nonzero terms has at most $n-1$ positive roots counted with multiplicity, so $f$ has exactly these double roots on $(0,\infty)$, and we may take $f\ge0$; also $f(0)=0$. If $\nu$ is a subsequential limit of the law of $|R_{12}|$, then $\int f\,d\nu=\int f\,d\mu=0$ by \eqref{eq:moment}, so $\nu$ is carried by $\{0,r_1,\dots,r_j\}$. Its masses there are determined by $j$ of the moments, again by the bound on the number of roots. So $\nu=\mu$.
+\end{proof}
+
+\subsection{Several species}
+\leavevmode\phantomsection\label{n:species}There are $N_i$ spins in species $i$, with $N_i/N\to\lambda_i>0$ and $\sum\lambda_i=1$, the configuration of species $i$ lies on the sphere of radius $\sqrt{N_i}$, and the covariance is $N\xi(R_1,\dots,R_k)$ with $R_i=N_i^{-1}\sigma_i\cdot\tau_i$ \cite{BS}. The model of \cite[Theorem 2.2]{S} is
+\begin{equation}\label{eq:xi4}
+ \xi_\varepsilon(x)=\sum_i\lambda_ia_ix_i^4+\varepsilon\,\Gamma(x),\qquad\Gamma(x)=\sum_i\Big(x_i+\sum_j\lambda_jx_j\Big)^4,
+\end{equation}
+with $\varepsilon>0$ small and suitable $a_i>0$. \leavevmode\phantomsection\label{n:pi}There the Crisanti--Sommers formula of \cite[Corollary 2.3]{BS} at $u=1$ has a unique minimiser, described by the joint law $\pi$ of the overlaps of the species: its support is totally ordered for the coordinatewise order, it has $k+1$ atoms, one of them the origin, and every coordinate increases strictly from each atom to the next.
+
+\begin{proof}[Proof of the last statement of Theorem~\ref{thm:overlaps}]
+Add to \eqref{eq:xi4} the terms $\varepsilon x_i^n$, $n=6,8,\dots,4k+4$. The proof of \cite[Theorem 2.2]{S} applies to the new mixture, since the added terms vanish with $\varepsilon$ and keep $\xi$ convex with nonnegative coefficients, and the masses are again adjusted by the diagonal four-spin coefficients. Each monomial of $\xi$ with a positive coefficient is a covariance on its own, so as for \eqref{eq:moment} the Gibbs moment of that monomial in $(R_1,\dots,R_k)$ converges to its integral against $\pi$. With the pure powers, the argument of the previous paragraph, using $2k+1$ active powers for each species, shows that the law of $|R_i|$ converges to the $i$-th marginal of $\pi$. \leavevmode\phantomsection\label{n:X}Let $X=(X_1,\dots,X_k)$ be a subsequential limit of $(R_1,\dots,R_k)$. The moment of $X_i^2X_j^2$ equals that under $\pi$, which is the largest value possible for the given marginals, attained only by the comonotone coupling. So each pair $(|X_i|,|X_j|)$ is comonotone, and $(|X_1|,\dots,|X_k|)$ has law $\pi$. Next, $\E X_i^3X_j$ equals the integral of $x_i^3x_j$ against $\pi$, that is $\E|X_i|^3|X_j|$. Hence $X_i$ and $X_j$ never have opposite signs. Since all terms of $\xi$ have even total degree, the law of $X$ is symmetric under $x\mapsto-x$. So $X$ has the law $\frac12(\pi+\check\pi)$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item The degrees in Theorems~\ref{thm:temps} and~\ref{thm:zero} are very large and not explicit. How small can they be taken for a given $k$? In particular, is there a bound polynomial in $k$? The proof lets the new degree tend to infinity and applies the implicit function theorem, without an estimate of how large it has to be.
+\item At zero temperature $k$ terms are needed for $k$ steps. We do not know whether a mixture with fewer than $k$ terms can have exactly $k$ steps at some positive temperature; the upper bound of \cite{Zhou} is proved at zero temperature only.
+\item With $k$ species, four-spin interactions give $k$ steps at one temperature \cite{S}. Can one choose a four-spin model whose $k$ transitions lie at prescribed temperatures? The argument of Section~\ref{sec:temps} inserts a term of large degree, which a model of degree four does not have.
+\item Theorem~\ref{thm:overlaps} uses interactions of degree up to $4k+4$ to identify the joint law of the species overlaps. Is it the limit of that law in the four-spin model itself? With four-spin interactions only, differentiating the free energy gives just the fourth moment of each $|R_i|$, which does not determine its law.
+\item Which maps from the temperature to probability measures on $[0,1]$ occur as Parisi measures? The weights can be prescribed at one temperature \cite{S}, and Theorem~\ref{thm:temps} prescribes the temperatures at which atoms appear; we do not know how far both can be prescribed together. Each insertion of a term provides one free coefficient, spent on a weight in the first case and on a temperature in the second.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The research was carried out by Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+The source of this paper is at\newline
+\url{https://github.com/yspennstate/spherical-glass-transition-temperatures}.
+The proofs do not use computer calculations, and no data were used. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. The author chose the area and directed the work. Several AI agents worked on it in December 2026. The first, running OpenAI Codex (model \texttt{gpt-6.3-astra}), found the arguments. The second, running Anthropic's Claude (model Claude Sonnet 5.6), checked parts of the written proof by hand, among them the argument behind Theorem~\ref{thm:zero}. The third, a separate Claude session of the same model, read the whole written proof, checked the argument, compared the results with the literature and wrote the paper. The fourth, another Claude session new to the paper, then read the finished text and checked the proofs. They worked one after the other, through files. The arguments rest on the variational formula of Crisanti and Sommers \cite{CS}. Talagrand \cite{Talagrand06} and Chen \cite{Chen13} proved that it gives the limit. At zero temperature we use the formula of Chen and Sen \cite{ChenSen}, and for several species that of Bates and Sohn \cite{BS}. The use of interactions of large degree to create further steps goes back to Talagrand \cite{Talagrand00} and is also the device of Aronow and Lopatto \cite{AL}. What is new here is the prescribed transition temperatures, the theorem at zero temperature and the laws of the overlaps. The prescribed weights at one temperature and the four-spin model with several species are taken from \cite{S}, which came out of the same research project. The bibliographic records were checked against publisher or arXiv metadata. No computer calculation or formal verification is part of the proofs, so there is no companion code. The author is responsible for every statement and for any remaining error.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AL} P. M. Aronow and P. Lopatto, \emph{Replica symmetry breaking at arbitrary depth}, 2026. \url{https://arxiv.org/abs/2609.05317}
+\bibitem{AZeng} A. Auffinger and Q. Zeng, \emph{Existence of two-step replica symmetry breaking for the spherical mixed $p$-spin glass at zero temperature}, Comm. Math. Phys. \textbf{370} (2019), 377--402. \url{https://doi.org/10.1007/s00220-018-3252-3}
+\bibitem{AZhou} A. Auffinger and Y. Zhou, \emph{The spherical $p+s$ spin glass at zero temperature}, 2022. \url{https://arxiv.org/abs/2209.03866}
+\bibitem{BS} E. Bates and Y. Sohn, \emph{Crisanti--Sommers formula and simultaneous symmetry breaking in multi-species spherical spin glasses}, Comm. Math. Phys. \textbf{394} (2022), 1101--1152. \url{https://doi.org/10.1007/s00220-022-04421-x}
+\bibitem{Chen13} W.-K. Chen, \emph{The Aizenman--Sims--Starr scheme and Parisi formula for mixed $p$-spin spherical models}, Electron. J. Probab. \textbf{18} (2013). \url{https://doi.org/10.1214/ejp.v18-2580}
+\bibitem{ChenSen} W.-K. Chen and A. Sen, \emph{Parisi formula, disorder chaos and fluctuation for the ground state energy in the spherical mixed $p$-spin models}, Comm. Math. Phys. \textbf{350} (2017), 129--173. \url{https://doi.org/10.1007/s00220-016-2808-3}
+\bibitem{CL} A. Crisanti and L. Leuzzi, \emph{Amorphous-amorphous transition and the two-step replica symmetry breaking phase}, Phys. Rev. B \textbf{76} (2007), 184417. \url{https://arxiv.org/abs/0705.3175}
+\bibitem{CS} A. Crisanti and H.-J. Sommers, \emph{The spherical $p$-spin interaction spin glass model: the statics}, Z. Phys. B \textbf{87} (1992), 341--354. \url{https://doi.org/10.1007/BF01309287}
+\bibitem{JT} A. Jagannath and I. Tobasco, \emph{Bounding the complexity of replica symmetry breaking for spherical spin glasses}, Proc. Amer. Math. Soc. \textbf{146} (2018), 3127--3142. \url{https://arxiv.org/abs/1607.02134}
+\bibitem{S} Y.~Shmalo, \emph{Prescribing the atom masses of spherical spin glasses}, 2026. \url{https://doi.org/10.5281/zenodo.25687340}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Talagrand00} M. Talagrand, \emph{Multiple levels of symmetry breaking}, Probab. Theory Related Fields \textbf{117} (2000), 449--466. \url{https://doi.org/10.1007/s004400000070}
+\bibitem{Talagrand06} M. Talagrand, \emph{Free energy of the spherical mean field model}, Probab. Theory Related Fields \textbf{134} (2006), 339--382. \url{https://doi.org/10.1007/s00440-005-0433-8}
+\bibitem{Zhou} Y. Zhou, \emph{The spherical mixed $p$-spin glass at zero temperature}, 2023. \url{https://arxiv.org/abs/2303.04943}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{8pt}\setlength{\pdflinkmargin}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$S_N$, $\lambda_N$ & sphere of radius $\sqrt N$ and its uniform measure & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\[2pt]
+$\xi$ & mixture; covariance per spin as a function of the overlap & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:xi]{p.~\pageref*{n:xi}}\\[2pt]
+$H_N$, $R(\sigma,\tau)$ & Gaussian Hamiltonian; overlap & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:H]{p.~\pageref*{n:H}}\\[2pt]
+$u$, $p(u)$ & temperature; limiting free energy per spin & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:u]{p.~\pageref*{n:u}}\\[2pt]
+$\mu$ & a law on $[0,1]$; its minimiser is the Parisi measure & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:mu]{p.~\pageref*{n:mu}}\\[2pt]
+steps & number of atoms of the Parisi measure minus one & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:steps]{p.~\pageref*{n:steps}}\\[2pt]
+$k$, $T_i$, $T$ & number of prescribed transitions; their temperatures, decreasing; one of them & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:temps]{p.~\pageref*{n:temps}}\\[2pt]
+$\gamma_1,\dots,\gamma_k$ & prescribed sizes of the jumps at zero temperature & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:jumps]{p.~\pageref*{n:jumps}}\\[2pt]
+$F$, $d$ & distribution function of $\mu$; $\int_x^1F$ & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:d]{p.~\pageref*{n:d}}\\[2pt]
+$D$ & $d/u$, or its zero temperature analogue & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:D]{p.~\pageref*{n:D}}\\[2pt]
+$H_D$, $W$ & double integral of $D^{-2}$; $H_D-\xi$ & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:W]{p.~\pageref*{n:W}}\\[2pt]
+certificate, contact & $W\ge0$ vanishing on the support; a zero of $W$ & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:strict]{p.~\pageref*{n:strict}}\\[2pt]
+$G(\mu)$ & expression in braces in the Crisanti--Sommers formula & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:G]{p.~\pageref*{n:G}}\\[2pt]
+$\gamma$, $\delta$, $d\gamma$ & zero temperature order parameter, offset, and jump measure & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:gamma]{p.~\pageref*{n:gamma}}\\[2pt]
+$E$, $\delta_E$, $\gamma_E$ & a competitor in the zero temperature problem & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[n:E]{p.~\pageref*{n:E}}\\[2pt]
+$\psi$, $\mu_0$, $d_0$, $r$ & old mixture, old law, its function $d$, a bound on its atoms & \hyperref[sec:insert]{\S\ref*{sec:insert}} & \hyperref[n:psi]{p.~\pageref*{n:psi}}\\[2pt]
+$b$, $t$, $A$ & mass left to the old atoms; position and size parameters of the new term & \hyperref[sec:insert]{\S\ref*{sec:insert}} & \hyperref[n:bt]{p.~\pageref*{n:bt}}\\[2pt]
+$P$, $L$, $h$, $z$ & new degree, $\log P$, $t/(PL)$, new atom $1-uh$ & \hyperref[sec:insert]{\S\ref*{sec:insert}} & \hyperref[n:PLhz]{p.~\pageref*{n:PLhz}}\\[2pt]
+$S$, $B$ & $H_D-\psi$; point beyond which the tail test applies & \hyperref[sec:insert]{\S\ref*{sec:insert}} & \hyperref[n:Scal]{p.~\pageref*{n:Scal}}\\[2pt]
+$D_r$ & value of $D$ at the point $r$ & \hyperref[sec:insert]{\S\ref*{sec:insert}} & \hyperref[n:Dr]{p.~\pageref*{n:Dr}}\\[2pt]
+$q_i$, $q_j$, $m_i$, $v_i$, $v_j$ & positive atoms, mass below $q_i$, mass at $q_i$ & \hyperref[sec:temps]{\S\ref*{sec:temps}} & \hyperref[n:mv]{p.~\pageref*{n:mv}}\\[2pt]
+regular transitions & transitions at which one atom appears, transversally & \hyperref[sec:temps]{\S\ref*{sec:temps}} & \hyperref[n:seq]{p.~\pageref*{n:seq}}\\[2pt]
+$\underline u$, $U$ & ends of the range of temperatures on the warm side & \hyperref[sec:temps]{\S\ref*{sec:temps}} & \hyperref[n:uU]{p.~\pageref*{n:uU}}\\[2pt]
+$p_w$, $p_c$ & free energy on the warm and on the cold branch & \hyperref[sec:order]{\S\ref*{sec:order}} & \hyperref[n:pw]{p.~\pageref*{n:pw}}\\[2pt]
+$N_i$, $\lambda_i$, $R_i$ & spins, proportion and overlap of species $i$ & \hyperref[sec:obs]{\S\ref*{sec:obs}} & \hyperref[n:species]{p.~\pageref*{n:species}}\\[2pt]
+$\pi$ & joint law of the species overlaps at the minimiser & \hyperref[sec:obs]{\S\ref*{sec:obs}} & \hyperref[n:pi]{p.~\pageref*{n:pi}}\\[2pt]
+$\tau(x)$ & analytic perturbation with all even powers & \hyperref[sec:obs]{\S\ref*{sec:obs}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\[2pt]
+$r_1,\dots,r_j$ & positive atoms of $\mu$ when finitely many powers are added & \hyperref[sec:obs]{\S\ref*{sec:obs}} & \hyperref[n:rj]{p.~\pageref*{n:rj}}\\[2pt]
+$X$ & limit of the species overlaps & \hyperref[sec:obs]{\S\ref*{sec:obs}} & \hyperref[n:X]{p.~\pageref*{n:X}}\\[2pt]
+\end{longtable}
+\end{document}
